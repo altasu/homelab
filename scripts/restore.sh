@@ -84,9 +84,9 @@ done
 
 # 3. Deploy Quadlet Units
 echo "==> [3/6] Deploying Quadlet units into ~/.config/containers/systemd/..."
-cp -r "${HOMELAB_DIR}"/infra/quadlet/* "${QUADLET_DEST}/" 2>/dev/null || true
-cp -r "${HOMELAB_DIR}"/data/quadlet/* "${QUADLET_DEST}/" 2>/dev/null || true
-cp -r "${HOMELAB_DIR}"/apps/quadlet/* "${QUADLET_DEST}/" 2>/dev/null || true
+cp -R "${HOMELAB_DIR}"/infra/quadlet/* "${QUADLET_DEST}/" 2>/dev/null || true
+cp -R "${HOMELAB_DIR}"/data/quadlet/* "${QUADLET_DEST}/" 2>/dev/null || true
+cp -R "${HOMELAB_DIR}"/apps/quadlet/* "${QUADLET_DEST}/" 2>/dev/null || true
 
 systemctl --user daemon-reload
 echo "✓ Systemd user daemon reloaded with Quadlet generator."
@@ -143,8 +143,8 @@ done
 # 6. Enable Automation Timers
 echo "==> [6/6] Installing automated backup & sync timers..."
 mkdir -p "${HOME}/.config/systemd/user"
-cp -r "${HOMELAB_DIR}"/scripts/systemd/*.service "${HOME}/.config/systemd/user/" 2>/dev/null || true
-cp -r "${HOMELAB_DIR}"/scripts/systemd/*.timer "${HOME}/.config/systemd/user/" 2>/dev/null || true
+cp -R "${HOMELAB_DIR}"/scripts/systemd/*.service "${HOME}/.config/systemd/user/" 2>/dev/null || true
+cp -R "${HOMELAB_DIR}"/scripts/systemd/*.timer "${HOME}/.config/systemd/user/" 2>/dev/null || true
 systemctl --user daemon-reload
 systemctl --user enable --now backup.timer || true
 systemctl --user enable --now homelab-sync.timer || true
