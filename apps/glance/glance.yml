@@ -65,7 +65,7 @@ pages:
               - title: Grafana
                 icon: si:grafana
                 url: ${URL_GRAFANA}
-                check-url: http://grafana:3000
+                check-url: http://grafana:3000/api/health
 
               - title: Prometheus
                 icon: si:prometheus
@@ -80,7 +80,7 @@ pages:
               - title: Linkding
                 icon: mdi:bookmark-multiple
                 url: ${URL_LINKDING}
-                check-url: http://linkding:9090
+                check-url: http://linkding:9090/health
 
               - title: Wakapi
                 icon: si:wakatime
